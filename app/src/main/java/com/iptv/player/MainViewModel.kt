@@ -51,6 +51,13 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     val current = MutableStateFlow<Channel?>(null)
     val lastGuideChannel = MutableStateFlow<Channel?>(null)
     val lastGuideGroup = MutableStateFlow<String?>(null)
+
+    /**
+     * Позиция просмотра в списке каналов: последняя строка, на которой стоял фокус.
+     * В отличие от lastGuideChannel НЕ перезаписывается при включении канала из плеера,
+     * поэтому гид возвращается туда, где пользователь прервал просмотр списка.
+     */
+    val guideBrowseChannel = MutableStateFlow<Channel?>(null)
     val epg = MutableStateFlow<Map<String, List<Programme>>>(emptyMap())
     val epgInfo = MutableStateFlow("Программа: не загружена")
     val playlistInfo = MutableStateFlow("Плейлист: не загружен")

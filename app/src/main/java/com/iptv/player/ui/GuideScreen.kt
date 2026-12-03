@@ -74,8 +74,10 @@ fun GuideScreen(vm: MainViewModel) {
     val ui by vm.ui.collectAsStateWithLifecycle()
     val lastGuideCh by vm.lastGuideChannel.collectAsStateWithLifecycle()
     val lastGuideGrp by vm.lastGuideGroup.collectAsStateWithLifecycle()
+    // Позиция просмотра: где пользователь остановился в списке (не сбрасывается сменой канала из плеера)
+    val browseCh by vm.guideBrowseChannel.collectAsStateWithLifecycle()
 
-    val targetCh = lastGuideCh ?: current
+    val targetCh = browseCh ?: lastGuideCh ?: current
 
     var group by remember(channels, targetCh?.id, lastGuideGrp) {
         mutableStateOf(
@@ -272,6 +274,7 @@ fun GuideScreen(vm: MainViewModel) {
                         pane = Pane.Channels
                         vm.lastGuideChannel.value = ch
                         vm.lastGuideGroup.value = group
+                        vm.guideBrowseChannel.value = ch
                     },
                     onClick = { vm.playChannel(ch); vm.closeOverlay() }
                 ) {
